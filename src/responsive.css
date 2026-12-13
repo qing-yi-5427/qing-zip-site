@@ -1,0 +1,164 @@
+@media (max-width:1160px){
+  .wrap{width:90%}
+  .intro{padding-left:0}
+  .stage{min-height:660px;grid-template-columns:48% 52%}
+  .scene{left:1%}
+  .btn{padding-inline:22px;font-size:15px;height:51px}
+  .btn.small{padding-inline:16px}
+  .bar-actions{gap:17px}
+  .lab{grid-template-columns:40% 56%}
+  .choices button{padding-inline:16px}
+  .filelist span{font-size:12px;padding:8px;gap:6px}
+  .outcome{padding:23px 20px}
+  .filelist img{width:32px;height:26px}
+  .guide-list h3{font-size:16px}
+  .guide-list a{padding:24px 20px}
+}
+@media (max-width:950px){
+  :root{--header:68px}
+  .bar-actions{gap:14px}
+  .brand{font-size:21px;gap:5px}
+  .brand img{width:39px;height:39px}
+  nav{gap:18px;left:47%}
+  nav a{font-size:13px}
+  .github-mark{width:20px}
+  .stage{padding-block:115px 76px;min-height:610px}
+  .intro h1{font-size:9.6vw}
+  .actions{gap:10px}
+  .actions .btn{font-size:14px;padding-inline:18px;height:48px;gap:8px}
+  .sub{gap:10px;font-size:12px}
+  .lab-controls h2{font-size:42px}
+  .choices button{padding-inline:13px;font-size:13px}
+  .demo-photos{height:26vw}
+  figcaption{font-size:11px}
+  .filelist{flex-wrap:wrap}
+  .selector{font-size:13px}
+  .select{padding:12px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:800px){
+  :root{--header:64px;--radius:18px}
+  .wrap{width:min(90%,650px)}
+  .bar{width:91%;max-width:none}
+  .menu{display:flex;width:34px;height:34px;box-shadow:none;background:none;border:0;margin-right:-5px}
+  .bar-actions{gap:18px}
+  header .btn.small{height:34px;font-size:13px;padding:0 15px}
+  nav{display:none;position:absolute;top:calc(100% + 8px);left:0;transform:none;width:100%;border:1px solid var(--line);border-radius:18px;background:#0b1122;box-shadow:0 24px 60px #0007;padding:8px;flex-direction:column;align-items:stretch;gap:0}
+  nav a{font-size:16px;padding:14px 20px}
+  header.open nav{display:flex}
+  .stage{display:flex;flex-direction:column;padding:calc(var(--header) + 43px) 0 25px}
+  .intro{text-align:center}
+  .release,.intro h1{margin-inline:auto}
+  .intro h1{font-size:clamp(76px,16vw,105px);margin:12px auto 16px;padding:0 .08em .08em 0}
+  .tagline{font-size:clamp(23px,5.7vw,29px)}
+  .lead{margin:13px auto 0;max-width:390px;font-size:16px;line-height:1.7}
+  .actions,.sub{justify-content:center}
+  .actions{margin:24px 0 14px;gap:12px}
+  .actions .btn{font-size:15px;height:48px;padding-inline:24px}
+  .universe{width:min(94%,465px);aspect-ratio:1.04;margin:8px auto 0}
+  .scene{left:0}
+  .sky{bottom:-13%;background:radial-gradient(ellipse 72% 32% at 63% 62%,#1928648c,transparent),radial-gradient(ellipse 86% 32% at 20% 72%,#092b6e9e,transparent),#040717}
+  .frame{padding:6px}
+  .controller{flex-direction:column;gap:14px;margin-top:22px}
+  .select{padding:11px 15px}
+  .captions{margin-top:25px;min-height:0}
+  .caption p{font-size:15px}
+  .demo{margin-block:95px 105px}
+  .lab{grid-template-columns:1fr;gap:42px;max-width:540px}
+  .lab-controls{text-align:center}
+  .eyebrow{justify-content:center;margin-bottom:14px}
+  .lab-controls h2{font-size:clamp(31px,6vw,43px)}
+  .lab-controls h2 br{display:none}
+  :lang(en) .lab-controls h2 br{display:block}
+  .lab-controls p{margin:18px auto 0;font-size:15px}
+  .lab-controls small{font-size:12px}
+  .choices{margin-top:23px}
+  .choices button{padding-inline:21px}
+  .demo-photos{height:min(310px,53vw)}
+  .experiment{min-width:0}
+  .outcome strong{font-size:15px}
+  .resources,.questions{max-width:570px}
+  .guide-list{grid-template-columns:1fr;gap:12px}
+  .section-title{margin-bottom:24px}
+  .questions{margin-block:90px 35px;grid-template-columns:1fr;gap:17px}
+  .questions summary{font-size:16px;padding-block:20px}
+  .questions p{font-size:15px}
+  .reading{padding:110px 0 76px}
+  .reading p,.reading section p{font-size:16px}
+  .reading h2{font-size:23px;line-height:1.4}
+  .reading article{margin-block:36px}
+  .view-bar{padding:0 12px}
+  .view-title{font-size:14px}
+  .tools{gap:6px}
+}
+@media (max-width:540px){
+  .bar-actions{gap:14px}
+  .brand{font-size:20px}
+  .brand img{width:36px;height:36px}
+  .bar-actions .github{display:none}
+  .language{font-size:12px;gap:5px}
+  .bar-actions .btn.small{padding:0 14px}
+  .stage{padding-top:calc(var(--header) + 30px);padding-bottom:18px}
+  .release{font-size:12px;padding:4px 10px 4px 12px;gap:9px}
+  .intro h1{font-size:clamp(70px,19.6vw,88px);margin-block:9px 12px}
+  .tagline{font-size:5.55vw}
+  .lead{margin-top:11px;font-size:15px}
+  .actions{margin-top:22px;margin-bottom:13px;gap:10px}
+  .actions .btn{font-size:14px;padding-inline:19px}
+  .btn svg{width:17px}
+  .sub{font-size:11.5px;gap:9px}
+  .universe{width:100%;margin-top:10px}
+  .tour{width:93%}
+  .frame{padding:4px;border-radius:14px}
+  .slides{border-radius:10px}
+  .selector{width:100%;padding:3px}
+  .select{font-size:13px;flex:1;padding:10px 4px}
+  .select svg{display:none}
+  .captions{padding-inline:10px}
+  .caption h2{font-size:25px}
+  .choices button{padding:11px 16px}
+  .demo figure{border-radius:13px;padding:4px;width:60%}
+  .demo figure img{border-radius:8px}
+  .demo .lake{left:1%}
+  .demo .peak{right:1%}
+  .demo-photos{height:56vw}
+  figcaption{font-size:10px;padding:8px 4px 4px}
+  .outcome{padding:20px 16px}
+  .filelist{gap:6px}
+  .filelist span{padding:6px;font-size:11px}
+  .filelist img{width:25px;height:22px}
+  h2{font-size:32px}
+  .guide-list h3{font-size:15px}
+  .guide-list a{padding:20px 15px;gap:10px}
+  .guide-list span{font-size:12px}
+  .download{padding-block:70px 58px}
+  .download p{font-size:13px}
+  .download p.notice{font-size:12px}
+  .packages{flex-direction:column;gap:22px;align-items:center;margin-block:26px}
+  .package{width:min(290px,100%)}
+  .package summary{padding-top:10px;font-size:13px}
+  footer .wrap>div{gap:13px;font-size:12px}
+  .reading h1{font-size:32px}
+}
+@media(max-width:370px){
+  .bar-actions{gap:9px}
+  .bar-actions .btn.small{padding:0 12px}
+  .bar-actions .btn svg{display:none}
+  .intro h1{font-size:20vw}
+  .actions .btn{padding-inline:14px;gap:7px;font-size:13px;height:44px}
+  .sub{font-size:10.5px;gap:6px}
+  .lead{font-size:14px}
+  .select{font-size:12px}
+  .choices button{padding-inline:13px}
+  .tools{gap:4px}
+  .round{width:36px;height:36px}
+  figcaption{font-size:9px}
+  .reading-links{gap:15px}
+  .filelist{flex-direction:column;align-items:flex-start}
+  .filelist span{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media(forced-colors:active){.intro h1{color:CanvasText}}

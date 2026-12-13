@@ -1,0 +1,14 @@
+{
+  "name":"qing-zip-site",
+  "version":"0.15.0",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "build":"node scripts/build.mjs",
+    "preview":"node scripts/serve.mjs",
+    "test":"node scripts/check.mjs && node scripts/experience.mjs",
+    "verify:site":"node scripts/verify-site.mjs",
+    "verify:release":"node scripts/verify-release.mjs"
+  },
+  "devDependencies":{"@fontsource-variable/manrope":"5.3.2","playwright":"1.65.1"}
+}
