@@ -36,3 +36,7 @@ npm run verify:release
 网站与应用各自维护独立仓库。源码位于本站 main 分支。GitHub Pages 发布 gh-pages 分支根目录，内容为 `dist/`，保留 CNAME 和 .nojekyll。DNS 别名 qingzip 指向 qing-yi-5427.github.io，Pages 强制使用 HTTPS。
 
 运行 `npm run verify:site` 会校验 HTTP 跳转、线上资源与本次构建的 SHA-256、站内链接和各页的规范网址。GitHub Actions 的 Verify live showcase 可手动执行完整线上检查并保存验收记录。
+
+## 搜索引擎提交
+
+Google Search Console 和必应网站管理员工具使用 [网站地图](https://qingzip.qyvega.top/sitemap.xml)。请保留 `public/` 中的 Google 和 IndexNow 公开验证文件，以及 `scripts/build.mjs` 写入主页的必应验证标记。部署后，运行 `npm run indexnow -- --check` 可检查线上 IndexNow 验证文件、网站地图及每页规范网址。确认内容已更新后，运行 `npm run indexnow` 向 IndexNow 提交中英文页面。HTTP 回执及网址保存在 `qa-output/indexnow.json`。搜索引擎收到通知后仍需自行决定是否抓取和收录。

@@ -16,8 +16,11 @@ async function verify(d){
   const file=relative(fileURLToPath(root),d.parentPath+'/'+d.name).replaceAll('\\','/')
   const actual=new URL(file.replace(/index\.html$/,''),site)
   const source=await readFile(new URL(file,root))
-  if(file.endsWith('.html')){
+  if(/^google[a-f0-9]+\.html$/.test(file)){
+    assert.equal(source.toString().trim(),'google-site-verification: '+file)
+  }else if(file.endsWith('.html')){
     const html=source.toString()
+    if(file==='index.html')assert.match(html,/<meta name="msvalidate\.01" content="[A-F0-9]{32}"\s*\/>/)
     assert.ok(html.includes(`rel="canonical" href="${actual}"`))
     assert.doesNotMatch(html,/file:\/\/|localhost|127\.0\.0\.1|[A-Z]:\\Users\\/i)
     for(const link of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)){

@@ -51,7 +51,7 @@ for(const lang of ['zh','en']){
     </div>`
     const html=`<!doctype html>
 <html lang="${en?'en':'zh-CN'}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${local==='/'?'\n<meta name="msvalidate.01" content="C129273FCF9F0277CB3FF35B300BA668" />':''}
 <title>${title}</title><meta name="description" content="${description}"><meta name="theme-color" content="#050813">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="zh-Hans" href="${base}/${path}"><link rel="alternate" hreflang="en" href="${base}/en/${path}"><link rel="alternate" hreflang="x-default" href="${base}/${path}">
