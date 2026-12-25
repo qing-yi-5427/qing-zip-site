@@ -29,6 +29,7 @@ function bundle(name,sources,ext){
 }
 const css=bundle('site',['style.css','sections.css','depth.css','responsive.css'],'css')
 const js=bundle('site',['main.js','sky.js'],'js')
+const live=bundle('latest',['latest.js','live.js'],'js')
 const share=existsSync('dist/share.jpg')?'/share.jpg':'/crystal.webp'
 
 for(const lang of ['zh','en']){
@@ -59,7 +60,7 @@ for(const lang of ['zh','en']){
 <meta property="og:url" content="${url}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:image" content="${base+share}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${css}"><script src="${js}" defer></script>
+<link rel="stylesheet" href="${css}"><script src="${js}" defer></script>${path?'':`<script type="module" src="${live}"></script>`}
 <script type="application/ld+json">${JSON.stringify(ld).replaceAll('<','\\u003c')}</script>
 <noscript><style>.controller,.menu,.choices,.play-tour,.unpack{display:none} .bar{flex-wrap:wrap;height:auto} header{position:relative} header nav{display:flex;position:static;transform:none;flex-flow:row wrap;background:none;width:100%;order:3;padding:10px 0;justify-content:space-around;font-size:13px} .stage{padding-top:20px}.intro{padding-top:10px}</style></noscript>
 </head><body class="${path?'guide-page':'home'}">${header}<main id="main">${body}</main>${footer}</body></html>`

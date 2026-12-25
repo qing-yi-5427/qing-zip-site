@@ -1,7 +1,21 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { mkdir, writeFile } from 'node:fs/promises'
-import { version, repo, release, setup, portable } from '../src/release.mjs'
+import { mkdir, writeFile, rename, rm } from 'node:fs/promises'
+import previous from '../src/release.json' with { type: 'json' }
+import { api, repo, compare, describe, parseLatest } from '../src/latest.js'
+
+const sync = process.argv.includes('--sync')
+const headers = process.env.GH_TOKEN ? { Authorization: 'Bearer ' + process.env.GH_TOKEN } : {}
+const response = await fetch(api, { headers, redirect: 'error', signal: AbortSignal.timeout(20000) })
+assert.equal(response.status, 200, 'Latest release API returned ' + response.status)
+const candidate = await parseLatest(await response.json())
+const { version, release, setup, portable } = describe(candidate)
+const expected = process.env.EXPECTED_TAG
+if (expected) {
+  assert.ok(expected.startsWith('v') && compare(version, expected.slice(1)) >= 0, 'Latest release has not caught up')
+}
+assert.ok(compare(version, previous.version) >= 0, 'Refusing downgrade')
+if (!sync || version === previous.version) assert.deepEqual(candidate, previous, 'Snapshot mismatch')
 
 const output = new URL('../qa-output/', import.meta.url)
 const latest = `${repo}/releases/latest`
@@ -44,6 +58,16 @@ try {
   const current = await request(latest, 'HEAD')
   assert.equal(current.url, release, `Expected ${release}, found ${current.url}`)
   report.assets = await Promise.all([verify(setup), verify(portable)])
+  if (sync) {
+    const target = new URL('../src/release.json', import.meta.url)
+    const temp = new URL(target.href + '.' + process.pid + '.tmp')
+    try {
+      await writeFile(temp, JSON.stringify(candidate, null, 2) + '\n', { flag: 'wx' })
+      await rename(temp, target)
+    } finally {
+      await rm(temp, { force: true })
+    }
+  }
   report.ok = true
 } finally {
   await writeFile(new URL('release.json', output), JSON.stringify(report, null, 2) + '\n')

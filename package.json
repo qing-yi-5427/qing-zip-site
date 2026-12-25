@@ -1,9 +1,11 @@
 {
   "name":"qing-zip-site",
-  "version":"0.15.0",
   "private":true,
   "type":"module",
   "scripts":{
+    "sync:release":"node scripts/verify-release.mjs --sync",
+    "test:release":"node --test scripts/latest.test.mjs",
+    "test:downloads":"node scripts/downloads.mjs",
     "build":"node scripts/build.mjs",
     "preview":"node scripts/serve.mjs",
     "test":"node scripts/check.mjs && node scripts/experience.mjs",

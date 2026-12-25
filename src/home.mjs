@@ -15,7 +15,7 @@ export function landing(lang) {
     <div class="sky" aria-hidden="true"><canvas id="waves"></canvas></div>
     <div class="wrap stage">
       <div class="intro">
-        <a class="release" href="${release}"><i></i>v${version}<b></b>${L('查看更新','Release notes')}${icon('next',14)}</a>
+        <a class="release" href="${release}"><i></i><span data-version>v${version}</span><b></b>${L('查看更新','Release notes')}${icon('next',14)}</a>
         <h1 id="name" dir="ltr">qing-zip</h1>
         <p class="tagline">${L('轻巧的 Windows 压缩工具','A lighter way to archive.')}</p>
         <p class="lead">${L('打开 ZIP、7z、RAR，先预览，再解压。<br>从打包到校验，文件始终留在本机。','Browse ZIP, 7z and RAR on Windows. Preview files, extract what you need and pack them up again. All on your PC.')}</p>
@@ -39,7 +39,7 @@ export function landing(lang) {
     <button class="round next" aria-label="${L('下一张','Next')}">${icon('next')}</button>${modal?'':`<button class="round expand" aria-label="${L('放大截图','Enlarge screenshot')}">${icon('expand',18)}</button>`}`
   const gallery=`<section id="tour" aria-label="${L('界面导览','Product tour')}" class="wrap tour">
     <div class="frame">
-      <div class="slides">${tour.map(([id,label],i)=>`<a class="slide${i?'':' active'}" href="/${id}.webp" data-index="${i}" aria-label="${L('放大','Enlarge')} · ${label}" ${i?'tabindex="-1" aria-hidden="true"':''}><img src="/${id}.webp" alt="${label} · qing-zip v${version}" width="2304" height="1536" ${i?'loading="lazy" fetchpriority="low"':''} draggable="false"><span>${icon('expand')}</span></a>`).join('')}</div>
+      <div class="slides">${tour.map(([id,label],i)=>`<a class="slide${i?'':' active'}" href="/${id}.webp" data-index="${i}" aria-label="${L('放大','Enlarge')} · ${label}" ${i?'tabindex="-1" aria-hidden="true"':''}><img src="/${id}.webp" alt="${label} · qing-zip" width="2304" height="1536" ${i?'loading="lazy" fetchpriority="low"':''} draggable="false"><span>${icon('expand')}</span></a>`).join('')}</div>
     </div>
     <div class="controller">
       <div class="selector">${tour.map(([id,label],i)=>`<button class="select" aria-pressed="${!i}">${icon(id,18)}<span>${label}</span><i></i></button>`).join('')}</div>
@@ -76,10 +76,10 @@ function faq(L){
 
 function downloads(L){
   return `<section class="download" id="download"><div class="wrap"><img src="/icon.png" width="90" height="90" alt="" loading="lazy"><h2>${L('下载','Download')} qing-zip</h2>
-    <p>v${version}　·　Windows 10 (2004+) / 11　·　x64</p>
-    <div class="packages">${[setup,portable].map((asset,i)=>`<div class="package">
+    <p><span data-version>v${version}</span>　·　Windows 10 (2004+) / 11　·　x64</p>
+    <div class="packages">${[setup,portable].map((asset,i)=>`<div class="package" data-package="${i?'portable':'setup'}">
       <a class="btn ${i?'glass':'main'}" href="${asset.url}">${icon(i?'down':'windows',18)}${i?L('便携版','Portable'):L('安装版','Installer')}<small>${i?'ZIP':'EXE'} · ${(asset.size/1048576).toFixed(1)} MiB</small></a>
       <details><summary>SHA-256 ${icon('chev',15)}</summary><code>${asset.sha256}</code><a href="${asset.url}.sha256">${L('下载校验文件','Download hash')} ${icon('down',14)}</a></details></div>`).join('')}</div>
-    <p class="notice">${L('此版本未签名，请在运行前核对 SHA-256。','This release is unsigned. Check SHA-256 before running it.')}<br>${L('需要','Requires')} <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2</a>　·　<a href="${repo}/releases">${L('全部版本','All releases')}</a>　·　<a href="${repo}/blob/v${version}/licenses/THIRD-PARTY-NOTICES.txt">${L('第三方声明','Third-party notices')}</a></p></div>
+    <p class="notice">${L('此版本未签名，请在运行前核对 SHA-256。','This release is unsigned. Check SHA-256 before running it.')}<br>${L('需要','Requires')} <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2</a>　·　<a href="${repo}/releases">${L('全部版本','All releases')}</a>　·　<a data-notices href="${repo}/blob/v${version}/licenses/THIRD-PARTY-NOTICES.txt">${L('第三方声明','Third-party notices')}</a></p></div>
   </section>`
 }

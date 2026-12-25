@@ -1,0 +1,11 @@
+{
+  "version": "0.16.0",
+  "setup": {
+    "size": 11642249,
+    "sha256": "6f77d51a8bbfe5cb65b95f7c1eddfe81ced749c271dfd7b52eb1744ef045bedb"
+  },
+  "portable": {
+    "size": 15957343,
+    "sha256": "48d6b1c3972ce5a409f87da8c50d655843b52fc0ce72f165cce732c04c838f27"
+  }
+}

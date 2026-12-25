@@ -1,0 +1,70 @@
+name: Publish verified release
+on:
+  repository_dispatch:
+    types: [qing-zip-stable]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qing-zip-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'qing-yi-5427/qing-zip-site' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_BROWSERS: chromium
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci && npm run test:release
+      - name: Wait for latest and verify both downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_TAG: ${{ github.event.client_payload.tag }}
+        run: |
+          for delay in 0 10 30 60 120; do
+            sleep "$delay"
+            if npm run sync:release; then exit 0; fi
+          done
+          exit 1
+      - run: npm run build
+      - name: Prepare Chromium and Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          npx playwright install --with-deps chromium
+      - name: Test the staged site
+        run: |
+          node scripts/serve.mjs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:4173/ -o /dev/null
+          npm run test:downloads
+          npm test
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: vars.QING_SITE_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

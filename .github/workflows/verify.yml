@@ -17,9 +17,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
-      - run: node -v && npm ci && npm run build
+      - run: node -v && npm ci
+      - run: npm run sync:release
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm run build
       - run: npm run verify:site
-      - run: npm run verify:release
       - name: Prepare browser and fonts
         run: |
           sudo apt-get update -qq
